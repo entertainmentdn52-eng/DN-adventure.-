@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="DN Gaming — gameplay, funny moments, Shorts aur gaming updates.">
+  <title>DN GAMING | Play. Laugh. Repeat.</title>
+  <style>
+    :root{--bg:#090b16;--panel:#121629;--text:#f5f7ff;--muted:#aab1ca;--cyan:#35e6ff;--pink:#ff3e9d;--line:#29304b}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#20204a 0,transparent 34%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:5;background:#090b16df;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:1000;letter-spacing:1px;font-size:21px}.brand span{color:var(--cyan)}
+    .navlinks{display:flex;gap:22px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--cyan)}
+    .hero{min-height:570px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding:70px 0}
+    .tag{display:inline-block;border:1px solid #35e6ff66;color:var(--cyan);padding:8px 13px;border-radius:30px;font-size:12px;font-weight:bold;letter-spacing:1.5px}
+    h1{font-size:clamp(44px,7vw,76px);line-height:.98;margin:22px 0 18px;font-weight:1000;letter-spacing:-2px}h1 span{color:var(--cyan);text-shadow:0 0 28px #35e6ff55}
+    .lead{color:var(--muted);font-size:17px;line-height:1.7;max-width:520px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 21px;border-radius:10px;font-weight:800;background:linear-gradient(100deg,var(--cyan),#8b7bff);color:#080b16;box-shadow:0 8px 30px #35e6ff22}.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+    .art{min-height:350px;border:1px solid #35e6ff55;border-radius:28px;background:linear-gradient(145deg,#1a2240,#111426 65%);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 20px 70px #0008}
+    .art:before,.art:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #35e6ff55;transform:rotate(45deg);border-radius:45px}.art:after{width:180px;height:180px;border-color:#ff3e9d66}
+    .emblem{z-index:1;text-align:center;font-size:clamp(65px,10vw,105px);font-weight:1000;line-height:1;text-shadow:5px 5px 0 var(--pink),0 0 35px #35e6ff}.emblem small{display:block;font-size:18px;letter-spacing:8px;color:var(--cyan);margin-top:18px}
+    section{padding:65px 0}.section-title{text-align:center;font-size:34px;margin:0 0 12px}.section-sub{text-align:center;color:var(--muted);margin:0 auto 35px;max-width:600px;line-height:1.6}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(150deg,#171d34,#101425);border:1px solid var(--line);border-radius:17px;padding:23px;min-height:190px;transition:.2s}.card:hover{transform:translateY(-5px);border-color:#35e6ff88}.ico{font-size:30px}.card h3{margin:14px 0 8px}.card p{color:var(--muted);line-height:1.6;font-size:14px}
+    .video-placeholder{height:150px;border-radius:12px;background:linear-gradient(135deg,#242b4a,#14182b);display:grid;place-items:center;font-size:42px;border:1px dashed #59617f}.video-frame{width:100%;aspect-ratio:9/16;border:0;border-radius:12px;background:#080b16;display:block;max-height:420px}.video-feature{max-width:330px;margin:0 auto}.video-feature h3{margin:14px 0 8px}
+    .video-card h3{font-size:16px}.note{font-size:12px;color:#8f98b7}
+    .cta{border:1px solid #35e6ff55;border-radius:22px;padding:38px;text-align:center;background:linear-gradient(120deg,#17233b,#211631)}
+    
+    .game-box{max-width:620px;margin:0 auto;background:linear-gradient(145deg,#171d34,#101425);border:1px solid #35e6ff66;border-radius:18px;padding:24px;text-align:center}
+    .game-stats{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;color:var(--muted);margin:15px 0}
+    .game-stats strong{color:var(--cyan);font-size:22px;display:block}
+    .game-play{min-height:150px;border:1px dashed #59617f;border-radius:14px;display:grid;place-items:center;padding:15px;background:#0c1020}
+    .tap-target{width:105px;height:105px;border:0;border-radius:50%;font-size:38px;background:linear-gradient(135deg,var(--cyan),#8b7bff);cursor:pointer;box-shadow:0 0 28px #35e6ff44}
+    .tap-target:disabled{opacity:.45;cursor:not-allowed}
+    .game-message{color:var(--muted);min-height:24px;margin:12px 0}
+
+    
+    .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .video-card{padding:14px;min-width:0}
+    .video-frame{width:100%;aspect-ratio:9/16;max-height:390px;border:0;border-radius:12px;background:#080b16;display:block}
+    .video-link{display:inline-block;color:var(--cyan);font-size:13px;font-weight:bold;margin-top:6px}
+    .game-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:18px}
+    .game-choice{border:1px solid var(--line);background:#141a30;color:var(--text);padding:12px 10px;border-radius:10px;font-weight:bold;cursor:pointer}
+    .game-choice.active,.game-choice:hover{border-color:var(--cyan);color:var(--cyan);background:#17243a}
+    .game-box{max-width:720px;margin:0 auto;background:linear-gradient(145deg,#171d34,#101425);border:1px solid #35e6ff66;border-radius:18px;padding:22px;text-align:center}
+    .game-play{min-height:150px;border:1px dashed #59617f;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px;background:#0c1020}
+    .game-message{color:var(--muted);min-height:24px;line-height:1.5}
+    .game-control{background:#202945;color:var(--text);border:1px solid #536080;padding:12px 16px;border-radius:10px;font-weight:bold;cursor:pointer}
+    .game-control:active{transform:scale(.97)}
+    .game-input{width:min(220px,100%);padding:13px;border-radius:9px;border:1px solid #59617f;background:#080b16;color:white;font-size:17px;text-align:center}
+    .memory-card{width:62px;height:70px;border:1px solid #59617f;border-radius:10px;background:#202945;color:white;font-size:25px;cursor:pointer}
+    .ttt-cell{width:76px;height:76px;font-size:30px;border:1px solid #59617f;border-radius:10px;background:#202945;color:white}
+    .color-dot{width:54px;height:54px;border:3px solid white;border-radius:50%;cursor:pointer}
+
+    footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:55px 0}.art{min-height:270px}.cards{grid-template-columns:1fr}.navlinks{gap:12px;font-size:12px}.brand{font-size:18px}.navlinks{gap:9px;font-size:11px}section{padding:48px 0}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="brand" href="#home">DN <span>GAMING</span></a>
+  <div class="navlinks"><a href="#home">Home</a><a href="#about">About</a><a href="#videos">Videos</a><a href="#games">Games</a><a href="#contact">Contact</a></div>
+</nav></div></header>
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <span class="tag">WELCOME TO THE GAME ZONE</span>
+      <h1>PLAY. <span>LAUGH.</span><br>REPEAT.</h1>
+      <p class="lead">Welcome to DN Gaming! Yahan milega gameplay, funny gaming moments, challenges aur naye gaming updates. Game on! 🎮</p>
+      <div class="actions">
+        <a class="btn" href="#videos">Explore Videos ▶</a>
+        <a class="btn secondary" href="#about">About Channel</a>
+      </div>
+    </div>
+    <div class="art"><div class="emblem">DN<small>GAMING</small></div></div>
+  </div>
+
+  <section id="about"><div class="wrap">
+    <h2 class="section-title">ABOUT DN GAMING</h2>
+    <p class="section-sub">Gaming ka maza, entertaining moments aur naye challenges — sab ek hi jagah.</p>
+    <div class="cards">
+      <article class="card"><div class="ico">🎮</div><h3>Gameplay</h3><p>Action, adventure aur exciting gaming sessions.</p></article>
+      <article class="card"><div class="ico">😂</div><h3>Funny Moments</h3><p>Mazedar moments, unexpected scenes aur entertaining Shorts.</p></article>
+      <article class="card"><div class="ico">⚡</div><h3>Challenges</h3><p>Naye gaming challenges aur interesting gameplay ideas.</p></article>
+    </div>
+  </div></section>
+
+  <section id="videos"><div class="wrap">
+    <h2 class="section-title">DN GAMING VIDEOS</h2>
+    <p class="section-sub">Tumhare bheje hue YouTube Shorts yahan add kar diye hain. Video chalane ke liye Play dabao.</p>
+    <div class="video-grid">
+      <article class="card video-card">
+        <iframe class="video-frame" src="https://www.youtube.com/embed/DxBsCKdohJw" title="DN Gaming Short 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <h3>DN Gaming Short 1</h3>
+        <a class="video-link" href="https://www.youtube.com/shorts/DxBsCKdohJw" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      </article>
+      <article class="card video-card">
+        <iframe class="video-frame" src="https://www.youtube.com/embed/HtPe7Vi70bs" title="DN Gaming Short 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <h3>DN Gaming Short 2</h3>
+        <a class="video-link" href="https://www.youtube.com/shorts/HtPe7Vi70bs" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      </article>
+      <article class="card video-card">
+        <iframe class="video-frame" src="https://www.youtube.com/embed/RiThJKfHTek" title="DN Gaming Short 3" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <h3>DN Gaming Short 3</h3>
+        <a class="video-link" href="https://www.youtube.com/shorts/RiThJKfHTek" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      </article>
+      <article class="card video-card">
+        <iframe class="video-frame" src="https://www.youtube.com/embed/D4r4LgCNuuE" title="DN Gaming Short 4" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <h3>DN Gaming Short 4</h3>
+        <a class="video-link" href="https://www.youtube.com/shorts/D4r4LgCNuuE" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      </article>
+      <article class="card video-card">
+        <iframe class="video-frame" src="https://www.youtube.com/embed/CaXTV5ZdBy0" title="DN Gaming Short 5" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <h3>DN Gaming Short 5</h3>
+        <a class="video-link" href="https://www.youtube.com/shorts/CaXTV5ZdBy0" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      </article>
+    </div>
+    <p class="note" style="text-align:center;margin-top:18px">Agar koi video embed nahi hota, ho sakta hai us video par embedding disabled ho. YouTube par kholne ke liye Watch on YouTube dabao.</p>
+  </div></section>
+
+
+  <section id="games"><div class="wrap">
+    <h2 class="section-title">10 DN MINI GAMES</h2>
+    <p class="section-sub">Koi bhi game select karo aur browser mein khelo. Ye chhote games isi website par chalte hain.</p>
+    <div class="game-menu" id="gameMenu">
+      <button class="game-choice active" data-game="tap">1. Tap Challenge</button>
+      <button class="game-choice" data-game="guess">2. Number Guess</button>
+      <button class="game-choice" data-game="rps">3. Rock Paper Scissors</button>
+      <button class="game-choice" data-game="tic">4. Tic Tac Toe</button>
+      <button class="game-choice" data-game="memory">5. Memory Match</button>
+      <button class="game-choice" data-game="math">6. Quick Math</button>
+      <button class="game-choice" data-game="color">7. Color Match</button>
+      <button class="game-choice" data-game="reaction">8. Reaction Test</button>
+      <button class="game-choice" data-game="whack">9. Target Pop</button>
+      <button class="game-choice" data-game="word">10. Word Scramble</button>
+    </div>
+    <div class="game-box" id="gameArena" aria-live="polite">
+      <h3 id="gameTitle">Tap Challenge</h3>
+      <p class="game-message" id="gameDesc">15 seconds mein target ko jitni baar tap kar sakte ho, karo!</p>
+      <div id="gameStage" class="game-play"><button class="tap-target" id="tapTarget" type="button">🎯</button></div>
+      <p class="game-message" id="gameResult">Ready? Start dabao!</p>
+      <button class="btn" id="gameStart" type="button">Start Game ▶</button>
+    </div>
+  </div></section>
+
+  <section id="contact"><div class="wrap"><div class="cta">
+    <h2 class="section-title">JOIN THE DN GAMING COMMUNITY</h2>
+    <p class="section-sub">Naye videos dekhne ke liye YouTube par DN Gaming ko subscribe karein.</p>
+    <!-- Official DN Gaming YouTube channel -->
+    <a class="btn" href="https://www.youtube.com/@DhananjayjoshiJoshi-i3o" target="_blank" rel="noopener noreferrer">Subscribe on YouTube ▶</a>
+  </div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> DN Gaming. All rights reserved.</span><span>Made for gamers 🎧</span></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+
+
+
+
+<script>
+(function(){
+  const menu=document.getElementById('gameMenu');
+  const title=document.getElementById('gameTitle');
+  const desc=document.getElementById('gameDesc');
+  const stage=document.getElementById('gameStage');
+  const result=document.getElementById('gameResult');
+  const start=document.getElementById('gameStart');
+  if(!menu||!title||!desc||!stage||!result||!start)return;
+  let current='tap', cleanup=()=>{}, gameData={};
+  const names={tap:'Tap Challenge',guess:'Number Guess',rps:'Rock Paper Scissors',tic:'Tic Tac Toe',memory:'Memory Match',math:'Quick Math',color:'Color Match',reaction:'Reaction Test',whack:'Target Pop',word:'Word Scramble'};
+  function button(label,action,cls='game-control'){return `<button type="button" class="${cls}" data-action="${action}">${label}</button>`}
+  function input(placeholder='Your answer'){return `<input class="game-input" id="gameAnswer" inputmode="numeric" placeholder="${placeholder}" aria-label="${placeholder}">`}
+  function setResult(s){result.textContent=s}
+  function resetGame(){
+    cleanup();cleanup=()=>{};gameData={};
+    title.textContent=names[current];start.hidden=false;start.disabled=false;start.textContent='Start Game ▶';
+    stage.innerHTML='';setResult('Ready? Start dabao!');
+  }
+  function choose(id){
+    current=id;menu.querySelectorAll('.game-choice').forEach(b=>b.classList.toggle('active',b.dataset.game===id));
+    desc.textContent={
+      tap:'15 seconds mein target ko jitni baar tap kar sakte ho, karo!',
+      guess:'1 se 20 ke beech chhupa number guess karo.',
+      rps:'Computer ke against Rock, Paper, Scissors khelo.',
+      tic:'Computer ke against Tic Tac Toe khelo. Tum X ho.',
+      memory:'Cards ke matching pairs yaad karke dhoondo.',
+      math:'Math question ka sahi jawab jaldi do.',
+      color:'Target color ka naam choose karo.',
+      reaction:'Signal aane par button jitni jaldi ho sake dabao.',
+      whack:'15 seconds mein target ko jitni baar pakad sako tap karo.',
+      word:'Ulte-seedhe letters se sahi English word banao.'
+    }[id];
+    resetGame();
+    if(id==='tap'||id==='whack'){
+      stage.innerHTML='<button class="tap-target" id="targetButton" type="button" disabled>🎯</button>';
+    }else if(id==='guess'){
+      stage.innerHTML=input('1–20 number')+button('Check','check');
+    }else if(id==='rps'){
+      stage.innerHTML=['Rock ✊','Paper ✋','Scissors ✌️'].map((x,i)=>button(x,'rps'+i)).join('');
+    }else if(id==='tic'){
+      stage.innerHTML='<div id="ticBoard" style="display:grid;grid-template-columns:repeat(3,76px);gap:7px"></div>';
+      gameData.board=Array(9).fill('');
+      drawTic();
+    }else if(id==='memory'){
+      gameData.deck=['🍎','🚀','🎮','⭐','🍎','🚀','🎮','⭐'].sort(()=>Math.random()-.5);gameData.open=[];gameData.matched=[];
+      stage.innerHTML='<div id="memoryBoard" style="display:grid;grid-template-columns:repeat(4,62px);gap:8px"></div>';drawMemory();
+    }else if(id==='math'){
+      newMath();
+    }else if(id==='color'){
+      newColor();
+    }else if(id==='reaction'){
+      stage.innerHTML=button('Wait for GREEN…','reaction','game-control');
+    }else if(id==='word'){
+      newWord();
+    }
+  }
+  function drawTic(){
+    const board=document.getElementById('ticBoard');if(!board)return;
+    board.innerHTML=gameData.board.map((v,i)=>`<button class="ttt-cell" data-cell="${i}" type="button">${v}</button>`).join('');
+  }
+  function ticWinner(b){
+    for(const [a,c,d] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(b[a]&&b[a]===b[c]&&b[a]===b[d])return b[a];
+    return b.every(Boolean)?'draw':null;
+  }
+  function drawMemory(){
+    const board=document.getElementById('memoryBoard');if(!board)return;
+    board.innerHTML=gameData.deck.map((v,i)=>`<button type="button" class="memory-card" data-card="${i}">${gameData.matched.includes(i)||gameData.open.includes(i)?v:'❔'}</button>`).join('');
+  }
+  function newMath(){
+    const a=1+Math.floor(Math.random()*12),b=1+Math.floor(Math.random()*12);
+    gameData.answer=a+b;stage.innerHTML=`<strong style="font-size:28px">${a} + ${b} = ?</strong><br>${input('Answer')}${button('Submit','mathcheck')}`;
+  }
+  function newColor(){
+    const colors=[['RED','#f04444'],['BLUE','#318cff'],['GREEN','#27c477'],['YELLOW','#e7c52d']];
+    const chosen=colors[Math.floor(Math.random()*colors.length)];
+    gameData.color=chosen[0];
+    stage.innerHTML=`<div style="width:90px;height:90px;border-radius:18px;background:${chosen[1]}"></div><div style="width:100%"></div>`+colors.map(c=>button(c[0],'color'+c[0])).join('');
+  }
+  function newWord(){
+    const words=['GAMING','PLAYER','SCORE','LEVEL','ROCKET','PIXEL','POWER','NINJA'];
+    const word=words[Math.floor(Math.random()*words.length)];
+    gameData.word=word;
+    const mixed=word.split('').sort(()=>Math.random()-.5).join('');
+    stage.innerHTML=`<strong style="font-size:28px;letter-spacing:5px">${mixed}</strong><div style="width:100%"></div>${input('Type the word')}${button('Check','wordcheck')}`;
+  }
+  function beginTimed(seconds,emoji){
+    let left=seconds,score=0;const target=document.getElementById('targetButton');
+    target.disabled=false;target.textContent=emoji;start.hidden=true;
+    setResult('Score: 0 · Time: '+left+'s');
+    const timer=setInterval(()=>{left--;setResult('Score: '+score+' · Time: '+left+'s');if(left<=0){clearInterval(timer);target.disabled=true;setResult('Time up! Final score: '+score);start.hidden=false;start.textContent='Play Again ↻'}},1000);
+    target.onclick=()=>{if(!target.disabled){score++;setResult('Score: '+score+' · Time: '+left+'s');target.textContent=['🎯','⭐','🎮','⚡'][score%4]}};
+    cleanup=()=>clearInterval(timer);
+  }
+  start.addEventListener('click',()=>{
+    if(current==='tap'||current==='whack'){beginTimed(15,current==='tap'?'🎯':'🐹');return}
+    if(current==='guess'){gameData.answer=1+Math.floor(Math.random()*20);gameData.tries=0;setResult('Number choose karo.');return}
+    if(current==='reaction'){
+      const b=stage.querySelector('button');b.disabled=true;b.textContent='Wait…';start.hidden=true;
+      const delay=1500+Math.random()*2500;let ready=false;
+      const timer=setTimeout(()=>{ready=true;b.disabled=false;b.textContent='NOW! TAP!';b.style.background='#16834b';gameData.started=performance.now()},delay);
+      b.onclick=()=>{if(!ready){clearTimeout(timer);setResult('Too early! Dobara Start dabao.');start.hidden=false;return}setResult('Reaction time: '+Math.round(performance.now()-gameData.started)+' ms');start.hidden=false;start.textContent='Try Again ↻'};
+      cleanup=()=>clearTimeout(timer);return;
+    }
+    if(current==='tic'){gameData.board=Array(9).fill('');drawTic();setResult('Tum X ho. Pehli move karo.');return}
+    if(current==='memory'){gameData.open=[];gameData.matched=[];drawMemory();setResult('Matching pairs dhoondo.');return}
+    if(current==='math'){newMath();setResult('Sahi jawab do!');return}
+    if(current==='color'){newColor();setResult('Color ka naam select karo.');return}
+    if(current==='word'){newWord();setResult('Word guess karo.');return}
+    setResult('Game ready!');
+  });
+  menu.addEventListener('click',e=>{const b=e.target.closest('[data-game]');if(b)choose(b.dataset.game)});
+  stage.addEventListener('click',e=>{
+    const b=e.target.closest('[data-action],[data-cell],[data-card]');if(!b)return;
+    const act=b.dataset.action;
+    if(act==='check'&&current==='guess'){
+      const n=Number(document.getElementById('gameAnswer').value);gameData.tries++;
+      if(n===gameData.answer){setResult('Correct! '+gameData.tries+' tries mein jeet gaye.');start.hidden=false;start.textContent='Play Again ↻'}
+      else setResult(!Number.isInteger(n)||n<1||n>20?'1 se 20 ke beech number likho.':n<gameData.answer?'Thoda bada number try karo.':'Thoda chhota number try karo.');
+    }
+    if(act&&act.startsWith('rps')){
+      const choices=['Rock','Paper','Scissors'],me=Number(act.slice(3)),cpu=Math.floor(Math.random()*3);
+      const outcome=me===cpu?'Draw':(me-cpu+3)%3===1?'You win!':'Computer wins!';
+      setResult(choices[me]+' vs '+choices[cpu]+' — '+outcome);
+    }
+    if(b.dataset.cell!==undefined&&current==='tic'){
+      const i=Number(b.dataset.cell),board=gameData.board;if(board[i]||ticWinner(board))return;
+      board[i]='X';let win=ticWinner(board);
+      if(!win){const empty=board.map((v,j)=>v?null:j).filter(v=>v!==null);if(empty.length)board[empty[Math.floor(Math.random()*empty.length)]]='O';win=ticWinner(board)}
+      drawTic();if(win){setResult(win==='draw'?'Draw game!':win==='X'?'You win!':'Computer wins!');start.hidden=false;start.textContent='Play Again ↻'}
+    }
+    if(b.dataset.card!==undefined&&current==='memory'){
+      const i=Number(b.dataset.card);if(gameData.open.includes(i)||gameData.matched.includes(i))return;
+      gameData.open.push(i);drawMemory();
+      if(gameData.open.length===2){
+        if(gameData.deck[gameData.open[0]]===gameData.deck[gameData.open[1]]){gameData.matched.push(...gameData.open);gameData.open=[];drawMemory();if(gameData.matched.length===8){setResult('Great! All pairs matched!');start.hidden=false;start.textContent='Play Again ↻'}}
+        else{const pair=gameData.open.slice();setTimeout(()=>{gameData.open=gameData.open.filter(x=>!pair.includes(x));drawMemory()},700)}
+      }
+    }
+    if(act==='mathcheck'){
+      const n=Number(document.getElementById('gameAnswer').value);
+      if(n===gameData.answer){setResult('Correct answer!');newMath()}else setResult('Try again!');
+    }
+    if(act&&act.startsWith('color')){
+      const choice=act.slice(5);setResult(choice===gameData.color?'Correct! 🎉':'Not quite. Try again!');if(choice===gameData.color)newColor();
+    }
+    if(act==='wordcheck'){
+      const val=(document.getElementById('gameAnswer').value||'').trim().toUpperCase();
+      if(val===gameData.word){setResult('Correct word!');newWord()}else setResult('Try again!');
+    }
+  });
+  choose('tap');
+})();
+</script>
+
+</body>
+</html>
